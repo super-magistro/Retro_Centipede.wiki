@@ -223,38 +223,27 @@ classDiagram
         herbicide
     }
 
-    Widget --|> Game
-    Widget --|> Leaderboard
-    Game --> Bullet
-    Game --> Player
-    Game --> Mushroom
-    Game --> Centipede
-    Game --> PowerUp
-    Game --> Spider
-    BodyPart --> QRect
-    Bullet --> QRect
-    Mushroom --> QRect
-    Player --> QRect
-    PowerUp --> QRect
-    Spider --> QRect
-    Widget --> QTimer
-    Widget --> QImage
-    Widget --> Direction
-    Widget --> QPainter
-    Widget --> QKeyEvent
-    Widget --> QResizeEvent
-    Widget --> QFontMetrics
-    Widget --> QTransform
-    Leaderboard --> fstream
-    Leaderboard --> map~string, int~
-    Centipede --> BodyPart
-    Centipede --> Direction
-    Bullet --> Position
-    Player --> Position
-    PowerUp --> Position
-    Spider --> Direction
-    Spider --> Position
-    BodyPart --> Position
-    Mushroom --> Position
+    Widget --|> Game : "1"
+    Widget --|> Leaderboard : "1"
+    Game --> Bullet : "1"
+    Game --> Player : "1"
+    Game --> Mushroom : "1..*"
+    Game --> Centipede : "1..*"
+    Game --> PowerUp : "1..*"
+    Game --> Spider : "0..1"
+    Centipede --> BodyPart : "1..*"
+    BodyPart --> QRect : "1"
+    Bullet --> QRect : "1"
+    Bullet --> Position : "1"
+    Mushroom --> QRect : "1"
+    Mushroom --> Position : "1"
+    Player --> QRect : "1"
+    Player --> Position : "1"
+    PowerUp --> QRect : "1"
+    PowerUp --> Position : "1"
+    Spider --> QRect : "1"
+    Spider --> Direction : "1"
+    Spider --> Position : "1"
+    Direction --> Position : "1"
 
 ```
