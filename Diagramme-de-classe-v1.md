@@ -1,10 +1,9 @@
 ```mermaid
 classDiagram
-    classDiagram
     class Game {
-        - itsScore: int
-        - itsBoard: QRect
-        - itsPlayerZone: QRect
+        - int itsScore
+        - QRect itsBoard
+        - QRect itsPlayerZone
         + Game()
         + ~Game()
         + spawnCentipede(): void
@@ -12,70 +11,70 @@ classDiagram
         + moveCentipede(): void
         + createMushrooms(): void
         + shoot(): void
-        + isColliding(mushroom: Mushroom*, player: Player*): bool
-        + isColliding(mushroom: Mushroom*, bullet: Bullet*): bool
-        + isColliding(bullet: Bullet*, centipede: Centipede*): bool
-        + isColliding(centipede: Centipede*, mushroom: Mushroom*): bool
-        + isColliding(hitbox1: QRect, hitbox2: QRect): bool
+        + isColliding(Mushroom*, Player*): bool
+        + isColliding(Mushroom*, Bullet*): bool
+        + isColliding(Bullet*, Centipede*): bool
+        + isColliding(Centipede*, Mushroom*): bool
+        + isColliding(QRect, QRect): bool
         + checkCollisions(): void
-        + centipedeMushroomCollision(centipede: Centipede*): bool
-        + centipedeBoardCollision(centipede: Centipede*, board: QRect): bool
+        + centipedeMushroomCollision(Centipede*): bool
+        + centipedeBoardCollision(Centipede*, QRect): bool
         + sliceCentipede(): void
-        + movePlayer(direction: Direction): void
+        + movePlayer(Direction &): void
         + getItsCentipedes(): vector<Centipede*>*
         + getItsMushrooms(): vector<Mushroom*>*
         + getItsBullet(): Bullet*
         + getItsPlayer(): Player*
         + getItsScore(): int
         + getItsBoard(): QRect
-        + setBoard(board: QRect): void
+        + setBoard(QRect): void
         + isGameWon(): bool
         + isGameLosed(): bool
     }
 
     class Centipede {
-        - itsSpeed: int
-        + Centipede(head: BodyPart* = nullptr)
+        - int itsSpeed
+        + Centipede(BodyPart* head=nullptr)
         + ~Centipede()
         + moveForward(): void
         + getItsHead(): BodyPart*
     }
 
     class BodyPart {
-        - itsHitBox: QRect
-        - itsChild: BodyPart*
-        - itsParent: BodyPart*
-        - itsPosition: Position
+        - QRect itsHitBox
+        - BodyPart* itsChild
+        - BodyPart* itsParent
+        - Position itsPosition
         + BodyPart()
         + ~BodyPart()
         + getItsPosition(): Position
-        + getItsChild(): BodyPart*
-        + getItsParent(): BodyPart*
+        + getItsChild(): BodyPart
+        + getItsParent(): BodyPart
         + getItsHitBox(): QRect
-        + setItsPosition(position: Position): void
-        + setItsChild(child: BodyPart*): void
-        + setItsParent(parent: BodyPart*): void
-        + setItsHitBox(hitBox: QRect): void
-        + addChild(child: BodyPart*): void
+        + setItsPosition(Position): void
+        + setItsChild(BodyPart*): void
+        + setItsParent(BodyPart*): void
+        + setItsHitBox(QRect): void
+        + addChild(BodyPart*): void
     }
 
     class Mushroom {
-        - itsHitBox: QRect
-        - itsState: int
-        - itsGridPosition: Position
+        - QRect itsHitBox
+        - int itsState
+        - Position itsGridPosition
         + Mushroom()
         + ~Mushroom()
         + damage(): void
         + getItsHitBox(): QRect
         + getItsState(): int
         + getItsGridPosition(): Position
-        + setItsHitBox(hitBox: QRect): void
-        + setItsGridPosition(position: Position): void
+        + setItsHitBox(QRect): void
+        + setItsGridPosition(Position): void
     }
 
     class Bullet {
-        - itsHitBox: QRect
-        - itsSpeed: int
+        - QRect itsHitBox
+        - int itsSpeed
         + Bullet()
         + ~Bullet()
         + updatePos(): void
@@ -84,64 +83,68 @@ classDiagram
     }
 
     class Player {
-        - itsHP: int
-        - itsHitBox: QRect
-        - itsPosition: Position
-        + Player(position: Position, size: int)
+        - int itsHP
+        - QRect itsHitBox
+        - Position itsPosition
+        + Player(Position, int size)
         + ~Player()
-        + updatePos(direction: Direction): void
+        + updatePos(Direction): void
         + hit(): void
         + getItsHp(): int
         + getItsPosition(): Position
         + getItsHitBox(): QRect
-        + setItsPosition(position: Position): void
-        + setItsHitBox(hitBox: QRect): void
+        + setItsPosition(Position): void
+        + setItsHitBox(QRect): void
     }
 
     class Widget {
-        - itsDisplayTimer: QTimer*
-        - itsCentipedeTimer: QTimer*
-        - itsBulletTimer: QTimer*
-        - itsPlayerTimer: QTimer*
-        - itsCentiHead: QImage
-        - itsCentiBody: QImage
-        - itsAvatar: QImage
-        - itsMushrooms: QImage
-        - itsPlayerDirection: Direction
-        - isGameStarted: bool
-        + <<slot>> movePlayer(): void
-        + <<slot>> moveCentipede(): void
-        + <<slot>> moveBullet(): void
-        + <<slot>> startGame(): void
-        + <<slot>> backToMenu(): void
-        # paintEvent(event: QPaintEvent): void
-        # override keyPressEvent(event: QKeyEvent): void
-        # override keyReleaseEvent(event: QKeyEvent): void
-        # override resizeEvent(event: QResizeEvent): void
-        # drawCentipede(painter: QPainter): void
-        # drawPlayer(painter: QPainter): void
-        # drawBullet(painter: QPainter): void
-        # drawMushrooms(painter: QPainter): void
-        # drawHeadUpDisplay(painter: QPainter): void
+        - QTimer* itsDisplayTimer
+        - QTimer* itsCentipedeTimer
+        - QTimer* itsBulletTimer
+        - QTimer* itsPlayerTimer
+        - QImage itsCentiHead
+        - QImage itsCentiBody
+        - QImage itsAvatar
+        - QImage itsMushrooms
+        - Direction itsPlayerDirection
+        - bool isGameStarted
+        + movePlayer(): void
+        + moveCentipede(): void
+        + moveBullet(): void
+        + startGame(): void
+        + backToMenu(): void
+        # paintEvent(QPaintEvent*): void
+        # keyPressEvent(QKeyEvent*): void
+        # keyReleaseEvent(QKeyEvent*): void
+        # resizeEvent(QResizeEvent*): void
+        # drawCentipede(QPainter*): void
+        # drawPlayer(QPainter*): void
+        # drawBullet(QPainter*): void
+        # drawMushrooms(QPainter*): void
+        # drawHeadUpDisplay(QPainter*): void
         # endGame(): void
     }
 
-    QWidget -|> Widget
-    Widget "1" -- "1" Game: - itsGame
-    Game "1" -- "1" Bullet: - itsBullet
-    Game "1" -- "1" Player: - itsPlayer
-    Game "1" -- "*" Mushroom: - itsMushrooms
-    Game "1" -- "*" Centipede: - itsCentipedes
-    Centipede "1" -- "1" BodyPart: - itsHead
+    class Position {
+        int posX
+        int posY
+    }
 
-    Widget -> QKeyEvent: <<use>>
-    Widget -> QPainter: <<use>>
-    Widget -> Direction: <<use>>
-    BodyPart "1" -- "1" Position: - itsPosition
-    Mushroom "1" -- "1" Position: - itsGridPosition
-    Bullet "1" -- "1" Position: - itsPosition
-    Player "1" -- "1" Position: - itsPosition
-    Centipede "1" -- "1" Direction: - itsDirection
+    class Direction {
+        int dirX
+        int dirY
+    }
 
+    Widget --> Game : itsGame
+    Game --> Bullet : itsBullet
+    Game --> Player : itsPlayer
+    Game --> Mushroom : itsMushrooms
+    Game --> Centipede : itsCentipedes
+    Centipede --> BodyPart : itsHead
+    BodyPart --> Position : itsPosition
+    Mushroom --> Position : itsPosition
+    Bullet --> Position : itsPosition
+    Player --> Position : itsPosition
+    Centipede --> Direction : itsDirection
 
 ```
