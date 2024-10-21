@@ -1,4 +1,4 @@
-```mermaid
+```plantuml
 @startuml
 class Game {
     - itsScore: int
