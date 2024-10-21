@@ -1,5 +1,6 @@
 ```mermaid
 classDiagram
+    classDiagram
     class Game {
         - itsScore: int
         - itsBoard: QRect
@@ -123,16 +124,6 @@ classDiagram
         # drawMushrooms(painter: QPainter): void
         # drawHeadUpDisplay(painter: QPainter): void
         # endGame(): void
-    }
-
-    class Position {
-        posX: int
-        posY: int
-    }
-
-    class Direction {
-        dirX: int
-        dirY: int
     }
 
     QWidget -|> Widget
